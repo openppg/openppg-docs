@@ -1,7 +1,7 @@
 ---
-title: "10. Support & Contact Information"
+title: "11. Support & Contact Information"
 description: "How to reach OpenPPG support, plus links to the config tool, community forum, and CAD files"
-weight: 12
+weight: 13
 slug: "support"
 ---
 

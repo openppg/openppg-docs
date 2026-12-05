@@ -1,0 +1,26 @@
+{{- /* A row of phone screenshots with short captions, for the app chapter.
+
+       {{< app-screens "pair-hold|Hold the red button" "pair-found|Tap **Pair**" >}}
+
+       Each argument is "<name>|<caption>". The name resolves to
+       images/app/<name>.jpg in this page's section bundle (the manual's
+       _index.md folder), so screenshots live next to the other manual images.
+       A missing file fails the build rather than shipping a broken image. */ -}}
+{{- $bundle := .Page.CurrentSection -}}
+<div class="app-screens">
+{{- range .Params }}
+  {{- $parts := split . "|" }}
+  {{- $name := index $parts 0 }}
+  {{- $caption := "" }}
+  {{- if gt (len $parts) 1 }}{{ $caption = index $parts 1 }}{{ end }}
+  {{- $img := $bundle.Resources.Get (printf "images/app/%s.jpg" $name) }}
+  {{- if not $img }}{{ errorf "app-screens: images/app/%s.jpg not found (%s)" $name $.Position }}{{ end }}
+  {{- $webp := $img.Process "webp q82" }}
+  <figure class="app-screen">
+    <img src="{{ $webp.RelPermalink }}" width="{{ $webp.Width }}" height="{{ $webp.Height }}" alt="{{ $caption | markdownify | plainify }}" loading="lazy" decoding="async">
+    {{- with $caption }}
+    <figcaption>{{ . | markdownify }}</figcaption>
+    {{- end }}
+  </figure>
+{{- end }}
+</div>

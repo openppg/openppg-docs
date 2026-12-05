@@ -16,7 +16,7 @@ seo:
 
 ## Download Manual
 
-[Download SP140 v2.5 Manual (PDF)](/docs/SP140-v2.5-Manual.pdf) - Print-friendly version of the complete manual for offline reference
+[Download SP140 v2.5 Manual (PDF)](/docs/SP140-v2.5-Manual.pdf) - Print-friendly version of the complete manual for offline reference, including the OpenPPG app chapter
 
 ## Video Tutorials
 
@@ -35,6 +35,7 @@ seo:
 ## Additional Documentation
 
 - [SP140 Manual](/docs/sp140-manual/) - Complete owner's manual
+- [OpenPPG App guide](/docs/sp140-manual/app/) - Pair the hand controller, update firmware, and set up the battery, airspace, traffic, and cockpit
 - [Technical Specifications](/docs/sp140-manual/technical-specs/) - Detailed specs and performance data
 
 ## Support

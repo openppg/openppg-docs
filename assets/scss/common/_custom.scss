@@ -180,6 +180,59 @@
     }
 }
 
+// App chapter: a row of phone screenshots with captions (app-screens shortcode)
+.app-screens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.app-screen {
+    // Up to four screenshots share one row in the content column, each at most 180px wide
+    flex: 1 1 0;
+    min-width: 120px;
+    max-width: 180px;
+    margin: 0;
+    text-align: center;
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
+        border: 1px solid var(--border-color, #e9ecef);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    figcaption {
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        line-height: 1.35;
+        color: var(--text-muted);
+    }
+}
+
+// App section CTAs: a second, outlined button next to "Get the app"
+.app-section .app-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.app-section .app-cta.app-cta-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    &:hover,
+    &:focus {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+    }
+}
+
 // Hide the theme's auto-generated child-page card list. Section landing pages in
 // this site provide their own navigation (see the manual-nav shortcode).
 .card-list {
@@ -253,5 +306,12 @@
 
     .manual-nav {
         grid-template-columns: 1fr;
+    }
+
+    // Two screenshots per row on phones instead of one tall one
+    .app-screen {
+        flex: 0 0 calc(50% - 0.75rem);
+        min-width: 0;
+        max-width: none;
     }
 }

@@ -1,0 +1,6 @@
+{{- /* Prints the manual version line from the manual section's front matter
+       (manual.version and manual.date in sp140-manual/_index.md), so the web
+       page and the PDF cover never disagree. */ -}}
+{{- with site.GetPage "/docs/sp140-manual" -}}
+Version {{ .Params.manual.version }} • {{ .Params.manual.date }}
+{{- end -}}

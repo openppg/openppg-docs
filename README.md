@@ -128,6 +128,16 @@ We welcome contributions to improve the documentation! Here's how you can help:
 - Test all links and references
 - Ensure proper front matter in Markdown files
 
+## Releasing a new manual version
+
+The downloadable PDF (`static/docs/SP140-v2.5-Manual.pdf`, linked from the "Download PDF" button) is generated from the web manual, so the two always match.
+
+1. Bump `manual.version` and `manual.date` in `content/docs/sp140-manual/_index.md`. The manual page and the PDF cover both read them.
+2. Run `pnpm run pdf`. It builds the site, opens the print view (`/print/sp140-manual/`, from `layouts/manual-print.html`) in Google Chrome, and writes the PDF. It needs Hugo Extended on your PATH and Chrome installed.
+3. Commit the content changes and the new PDF together.
+
+Chapters print in the same order as the website, so a new manual page needs no change to the print view. App screenshots go in `content/docs/sp140-manual/images/app/` and are placed with the `app-screens` shortcode.
+
 ## Deployment
 
 The site automatically deploys to GitHub Pages when changes are pushed to the `master` branch. The deployment workflow:

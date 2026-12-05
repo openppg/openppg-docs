@@ -1,0 +1,161 @@
+{{- /* The whole SP140 manual on one page, laid out for paper. This is the
+       source of the downloadable PDF: `pnpm run pdf` prints it with Chrome
+       (scripts/build-manual-pdf.mjs). It is a standalone document, not wrapped
+       in the theme's baseof, so the print styles below are the only styles.
+
+       Chapters come from the manual section in weight order, the same order as
+       the website, so a new chapter shows up here with no edit. */ -}}
+{{- $manual := site.GetPage "/docs/sp140-manual" -}}
+{{- $version := $manual.Params.manual.version -}}
+{{- $date := $manual.Params.manual.date -}}
+{{- $chapters := $manual.Pages.ByWeight -}}
+{{- $year := now.Year -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>OpenPPG SP140 v2.5 User Manual, Version {{ $version }}</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.8in 0.75in 0.8in;
+    @top-left { content: "OpenPPG SP140 v2.5 · User Manual"; font: 600 8pt/1 "Segoe UI", system-ui, sans-serif; color: #64748b; }
+    @top-right { content: "Version {{ $version }}"; font: 8pt/1 "Segoe UI", system-ui, sans-serif; color: #64748b; }
+    @bottom-left { content: "© {{ $year }} OpenPPG. All rights reserved."; font: 8pt/1 "Segoe UI", system-ui, sans-serif; color: #94a3b8; }
+    @bottom-right { content: counter(page); font: 600 9pt/1 "Segoe UI", system-ui, sans-serif; color: #334155; }
+  }
+  @page :first {
+    @top-left { content: none; } @top-right { content: none; }
+    @bottom-left { content: none; } @bottom-right { content: none; }
+  }
+  /* Headings use Jost, the docs site's heading font, served by the site itself so
+     the PDF looks the same whichever machine prints it. */
+  @font-face { font-family: Jost; font-weight: 500; src: url("/fonts/vendor/jost/jost-v4-latin-500.woff2") format("woff2"); }
+  @font-face { font-family: Jost; font-weight: 700; src: url("/fonts/vendor/jost/jost-v4-latin-700.woff2") format("woff2"); }
+  h1, h2, h3, .brand, .version { font-family: Jost, "Segoe UI", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 10pt/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; color: #1e293b; }
+  a { color: #0550ae; text-decoration: none; }
+  strong { color: #0f172a; }
+
+  /* Cover */
+  .cover { height: 9.3in; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .cover .brand { font-size: 13pt; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #0969da; }
+  .cover h1 { white-space: nowrap; font-size: 34pt; line-height: 1.1; margin: 0.35in 0 0.1in; color: #0f172a; }
+  .cover .sub { font-size: 16pt; color: #475569; margin: 0; }
+  .cover .art { text-align: center; }
+  .cover .art img { max-height: 4.6in; max-width: 100%; }
+  .cover .meta { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid #0969da; padding-top: 0.12in; }
+  .cover .version { font-size: 14pt; font-weight: 700; color: #0f172a; }
+  .cover .date { font-size: 11pt; color: #475569; }
+  .cover .url { font-size: 10pt; color: #475569; text-align: right; }
+
+  /* Contents and quick-start videos */
+  .toc { break-after: page; }
+  .toc h2, .videos h2 { font-size: 18pt; margin: 0 0 0.15in; color: #0f172a; }
+  .toc ol { list-style: none; padding: 0; margin: 0; }
+  .toc > ol > li { margin: 0 0 0.06in; }
+  .toc > ol > li > a { font-weight: 700; font-size: 11pt; color: #0f172a; }
+  .toc ol ol { columns: 2; column-gap: 0.3in; margin: 0.03in 0 0 0.2in; }
+  .toc ol ol li { font-size: 8.5pt; line-height: 1.35; break-inside: avoid; }
+  .toc ol ol a { color: #475569; }
+  .videos { break-inside: avoid; margin-top: 0.25in; padding: 0.15in 0.2in; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+  .videos h2 { font-size: 13pt; margin-bottom: 0.06in; }
+  .videos p { margin: 0.03in 0; }
+
+  /* Chapters */
+  /* contain: paint stops Chrome naming each chapter twice in the PDF bookmarks. */
+  .chapter > h1 { contain: paint; break-before: page; font-size: 22pt; line-height: 1.15; margin: 0 0 0.18in; padding-bottom: 0.08in; border-bottom: 2px solid #0969da; color: #0f172a; }
+  .chapter h2 { font-size: 14pt; margin: 0.28in 0 0.08in; color: #0f172a; break-after: avoid; }
+  .chapter h3 { font-size: 11.5pt; margin: 0.2in 0 0.06in; color: #0f172a; break-after: avoid; }
+  .chapter .anchor { display: none; }
+  .chapter p, .chapter li { orphans: 3; widows: 3; }
+  .chapter ul, .chapter ol { padding-left: 0.25in; }
+  .chapter li { margin: 0.02in 0; }
+  .chapter img { max-width: 100%; height: auto; max-height: 3.6in; display: block; margin: 0.1in auto; break-inside: avoid; }
+  .chapter table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 0.1in 0 0.15in; }
+  .chapter th, .chapter td { border: 1px solid #cbd5e1; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  .chapter th { background: #f1f5f9; }
+  .chapter tr { break-inside: avoid; }
+  .chapter td img { max-height: 2.2in; margin: 0.04in auto; }
+  .chapter hr { border: 0; border-top: 1px solid #e2e8f0; margin: 0.2in 0; }
+
+  /* Phone screenshots (app-screens shortcode) */
+  .app-screens { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.18in; margin: 0.12in 0 0.18in; break-inside: avoid; }
+  .app-screen { width: 1.45in; margin: 0; text-align: center; }
+  .app-screen img { width: 100%; max-height: none; margin: 0; border: 1px solid #cbd5e1; border-radius: 10px; }
+  .app-screen figcaption { font-size: 7.5pt; line-height: 1.3; color: #475569; margin-top: 0.05in; }
+
+  /* Embedded videos become links on paper */
+  .print-video { display: block; margin: 0.1in 0; padding: 0.08in 0.12in; border: 1px solid #cbd5e1; border-left: 3px solid #0969da; border-radius: 6px; background: #f8fafc; font-size: 9pt; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="brand">OpenPPG</div>
+    <h1>SP140 v2.5 User Manual</h1>
+    <p class="sub">Electric Paramotor</p>
+  </div>
+  <div class="art">
+    {{- with $manual.Resources.Get "images/image28.png" }}
+    {{- $img := .Process "webp q85" }}
+    <img src="{{ $img.RelPermalink }}" alt="SP140 v2.5">
+    {{- end }}
+  </div>
+  <div class="meta">
+    <div>
+      <div class="version">Version {{ $version }}</div>
+      <div class="date">{{ $date }}</div>
+    </div>
+    <div class="url">Latest version online:<br><a href="https://docs.openppg.com/docs/sp140-manual/">docs.openppg.com</a></div>
+  </div>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    {{- range $chapters }}
+    <li>
+      <a href="#ch-{{ .Params.slug }}">{{ .Title }}</a>
+      {{- $h2 := slice }}
+      {{- range .Fragments.Headings }}
+        {{- if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ end }}
+        {{- range .Headings }}{{ if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ end }}{{ end }}
+      {{- end }}
+      {{- with $h2 }}
+      <ol>
+        {{- range . }}<li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>{{ end }}
+      </ol>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+
+  <div class="videos">
+    <h2>Quick start video tutorials</h2>
+    <p>Watch these before your first assembly and flight:</p>
+    <p><strong>Frame assembly:</strong> <a href="https://www.youtube.com/watch?v=b3571IcFlRY">youtube.com/watch?v=b3571IcFlRY</a></p>
+    <p><strong>Power pack assembly:</strong> <a href="https://www.youtube.com/watch?v=PScYGVZks_c">youtube.com/watch?v=PScYGVZks_c</a></p>
+    <p><strong>OpenPPG app walkthrough:</strong> <a href="https://www.youtube.com/watch?v=Lpol_RNm0Dc">youtube.com/watch?v=Lpol_RNm0Dc</a> (chapter 9 links a short video for each topic)</p>
+  </div>
+</section>
+
+{{- range $chapters }}
+{{- $html := .Content }}
+{{- /* YouTube embeds can't play on paper: swap each for a link. */}}
+{{- $html = replaceRE `(?s)<div[^>]*>\s*<iframe[^>]*src="https://www\.youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]+)[^"]*"[^>]*></iframe>\s*</div>` `<a class="print-video" href="https://www.youtube.com/watch?v=$1">▶ Video: youtube.com/watch?v=$1</a>` $html }}
+{{- /* Links to other chapters point inside this document instead. */}}
+{{- $html = replaceRE `href="\.\./[a-z0-9-]+/(#[^"]+)"` `href="$1"` $html }}
+{{- $html = replaceRE `href="\.\./([a-z0-9-]+)/"` `href="#ch-$1"` $html }}
+<article class="chapter">
+  <h1 id="ch-{{ .Params.slug }}">{{ .Title }}</h1>
+  {{ $html | safeHTML }}
+</article>
+{{- end }}
+
+</body>
+</html>

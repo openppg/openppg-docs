@@ -1,7 +1,7 @@
 ---
-title: "9. Warranty"
+title: "10. Warranty"
 description: "OpenPPG's 12 month / 300 hour warranty: what's covered, what isn't, and how to claim"
-weight: 11
+weight: 12
 slug: "warranty"
 ---
 
