@@ -19,7 +19,7 @@ This repository contains the complete documentation for OpenPPG products, built 
 
 - [Hugo](https://gohugo.io/installation/) v0.172.3 or later
 - [Dart Sass](https://gohugo.io/functions/css/sass/#installation-overview) on your PATH
-- [Node.js](https://nodejs.org/) v24.24.0 or a newer v24 patch
+- [Node.js](https://nodejs.org/) v24.24.0 or a newer v24 patch. [.node-version](.node-version) pins the version used in CI.
 - [pnpm](https://pnpm.io/installation) v10.34.10
 
 ## Installation
@@ -141,14 +141,9 @@ Chapters print in the same order as the website, so a new manual page needs no c
 
 ## Deployment
 
-The site automatically deploys to GitHub Pages when changes are pushed to the `master` branch. The deployment workflow:
+CI and deployment use the same [build action](.github/actions/build-site/action.yml) to install the pinned toolchain and run `pnpm run build`.
 
-1. Installs Hugo v0.172.3, Dart Sass, and Node.js v24.24.0
-2. Installs dependencies with the pinned pnpm and lockfile
-3. Builds the site with `hugo --minify`
-4. Deploys to GitHub Pages
-
-See [.github/workflows/deploy.yml](.github/workflows/deploy.yml) for details.
+On pushes to `master`, the [deployment workflow](.github/workflows/deploy.yml) builds with the GitHub Pages base URL and publishes the output.
 
 ## Technology Stack
 

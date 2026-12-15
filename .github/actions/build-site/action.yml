@@ -1,0 +1,44 @@
+name: Build documentation site
+description: Install the pinned toolchain and build the production Hugo site.
+
+inputs:
+  base-url:
+    description: Override Hugo's base URL for the Pages build.
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Install Hugo and Dart Sass
+      shell: bash
+      env:
+        HUGO_VERSION: 0.172.3
+        DART_SASS_VERSION: 1.109.0
+      run: |
+        wget -q -O "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
+        sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+        wget -q -O "$RUNNER_TEMP/dart-sass.tar.gz" "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+        tar -xzf "$RUNNER_TEMP/dart-sass.tar.gz" -C "$RUNNER_TEMP"
+        echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
+    - name: Install pnpm
+      uses: pnpm/action-setup@v6
+    - name: Setup Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version-file: .node-version
+        cache: pnpm
+    - name: Install Node.js dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+    - name: Build with Hugo
+      shell: bash
+      env:
+        HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+        HUGO_ENVIRONMENT: production
+        SITE_BASE_URL: ${{ inputs.base-url }}
+      run: |
+        args=()
+        if [[ -n "$SITE_BASE_URL" ]]; then
+          args+=(--baseURL "$SITE_BASE_URL")
+        fi
+        pnpm run build "${args[@]}"
