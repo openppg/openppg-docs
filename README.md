@@ -17,9 +17,10 @@ This repository contains the complete documentation for OpenPPG products, built 
 
 ## Prerequisites
 
-- [Hugo Extended](https://gohugo.io/installation/) v0.164.0 or later
-- [Node.js](https://nodejs.org/) v20.11.0 or later
-- [npm](https://www.npmjs.com/) v10 or later
+- [Hugo](https://gohugo.io/installation/) v0.172.3 or later
+- [Dart Sass](https://gohugo.io/functions/css/sass/#installation-overview) on your PATH
+- [Node.js](https://nodejs.org/) v24.24.0 or a newer v24 patch. [.node-version](.node-version) pins the version used in CI.
+- [pnpm](https://pnpm.io/installation) v10.34.10
 
 ## Installation
 
@@ -33,21 +34,21 @@ This repository contains the complete documentation for OpenPPG products, built 
 2. **Install dependencies:**
 
    ```bash
-   npm install
+   pnpm install --frozen-lockfile
    ```
 
 3. **Verify Hugo installation:**
    ```bash
    hugo version
    ```
-   Make sure you have Hugo Extended version 0.164.0 or later.
+   Check that Hugo is v0.172.3 or later and that `sass --version` runs.
 
 ## Local Development
 
 **Start the development server:**
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 This will start Hugo's development server with live reload at `http://localhost:1313/`
@@ -56,16 +57,16 @@ This will start Hugo's development server with live reload at `http://localhost:
 
 ```bash
 # Create new content
-npm run create content/docs/new-page.md
+pnpm run create content/docs/new-page.md
 
 # Build for production
-npm run build
+pnpm run build
 
 # Preview production build
-npm run preview
+pnpm run preview
 
 # Format code
-npm run format
+pnpm run format
 ```
 
 ## Project Structure
@@ -103,12 +104,12 @@ We welcome contributions to improve the documentation! Here's how you can help:
 4. **Test locally:**
 
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
 5. **Format your code:**
    ```bash
-   npm run format
+   pnpm run format
    ```
 6. **Commit your changes:**
    ```bash
@@ -133,21 +134,16 @@ We welcome contributions to improve the documentation! Here's how you can help:
 The downloadable PDF (`static/docs/SP140-v2.5-Manual.pdf`, linked from the "Download PDF" button) is generated from the web manual, so the two always match.
 
 1. Bump `manual.version` and `manual.date` in `content/docs/sp140-manual/_index.md`. The manual page and the PDF cover both read them.
-2. Run `pnpm run pdf`. It builds the site, opens the print view (`/print/sp140-manual/`, from `layouts/manual-print.html`) in Google Chrome, and writes the PDF. It needs Hugo Extended on your PATH and Chrome installed.
+2. Run `pnpm run pdf`. It builds the site, opens the print view (`/print/sp140-manual/`, from `layouts/manual-print.html`) in Google Chrome, and writes the PDF. It needs Hugo and Dart Sass on your PATH and Chrome installed.
 3. Commit the content changes and the new PDF together.
 
 Chapters print in the same order as the website, so a new manual page needs no change to the print view. App screenshots go in `content/docs/sp140-manual/images/app/` and are placed with the `app-screens` shortcode.
 
 ## Deployment
 
-The site automatically deploys to GitHub Pages when changes are pushed to the `master` branch. The deployment workflow:
+CI and deployment use the same [build action](.github/actions/build-site/action.yml) to install the pinned toolchain and run `pnpm run build`.
 
-1. Installs Hugo v0.164.x
-2. Installs npm dependencies
-3. Builds the site with `hugo --minify`
-4. Deploys to GitHub Pages
-
-See [.github/workflows/deploy.yml](.github/workflows/deploy.yml) for details.
+On pushes to `master`, the [deployment workflow](.github/workflows/deploy.yml) builds with the GitHub Pages base URL and publishes the output.
 
 ## Technology Stack
 

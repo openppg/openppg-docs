@@ -120,7 +120,7 @@
   <ol>
     {{- range $chapters }}
     <li>
-      <a href="#ch-{{ .Params.slug }}">{{ .Title }}</a>
+      <a href="#ch-{{ .Slug }}">{{ .Title }}</a>
       {{- $h2 := slice }}
       {{- range .Fragments.Headings }}
         {{- if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ end }}
@@ -128,7 +128,7 @@
       {{- end }}
       {{- with $h2 }}
       <ol>
-        {{- range . }}<li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>{{ end }}
+        {{- range . }}<li><a href="#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>{{ end }}
       </ol>
       {{- end }}
     </li>
@@ -152,7 +152,7 @@
 {{- $html = replaceRE `href="\.\./[a-z0-9-]+/(#[^"]+)"` `href="$1"` $html }}
 {{- $html = replaceRE `href="\.\./([a-z0-9-]+)/"` `href="#ch-$1"` $html }}
 <article class="chapter">
-  <h1 id="ch-{{ .Params.slug }}">{{ .Title }}</h1>
+  <h1 id="ch-{{ .Slug }}">{{ .Title }}</h1>
   {{ $html | safeHTML }}
 </article>
 {{- end }}

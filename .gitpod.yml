@@ -3,7 +3,7 @@
 # List the start up tasks. Learn more https://www.gitpod.io/docs/config-start-tasks/
 tasks:
     - name: Run start up tasks
-      before: brew install hugo
+      before: brew install hugo sass/sass/sass
       init: pnpm install
       command: hugo server --baseURL $(gp url 1313) --liveReloadPort=443 --appendPort=false --bind=0.0.0.0 --disableFastRender --noHTTPCache --navigateToChanged
 

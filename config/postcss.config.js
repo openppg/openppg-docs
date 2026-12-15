@@ -1,6 +1,5 @@
 const autoprefixer = require('autoprefixer');
 const purgeCSSPlugin = require('@fullhuman/postcss-purgecss');
-const whitelister = require('purgecss-whitelister');
 
 module.exports = {
     plugins: [
@@ -31,34 +30,43 @@ module.exports = {
                 'size',
                 'type'
             ],
-            safelist: [
-                'active',
-                'btn-clipboard', // clipboards.js
-                'clipboard', // clipboards.js
-                'disabled',
-                'hidden',
-                'modal-backdrop', // search-modal.js
-                'selected', // search-modal.js
-                'show',
-                'img-fluid',
-                'blur-up',
-                'lazyload',
-                'lazyloaded',
-                'alert-link',
-                'container-fw ',
-                'container-lg',
-                'container-fluid',
-                'offcanvas-backdrop',
-                'figcaption',
-                'dt',
-                'dd',
-                'showing',
-                'hiding',
-                'page-item',
-                'page-link',
-                'not-content',
-                ...whitelister(['./assets/scss/**/*.scss', './node_modules/@thulite/doks-core/assets/scss/components/_code.scss', './node_modules/@thulite/doks-core/assets/scss/components/_expressive-code.scss', './node_modules/@thulite/doks-core/assets/scss/common/_syntax.scss'])
-            ]
+            safelist: {
+                standard: [
+                    'active',
+                    'btn-clipboard', // clipboards.js
+                    'clipboard', // clipboards.js
+                    'disabled',
+                    'hidden',
+                    'modal-backdrop', // search-modal.js
+                    'selected', // search-modal.js
+                    'show',
+                    'img-fluid',
+                    'blur-up',
+                    'lazyload',
+                    'lazyloaded',
+                    'alert-link',
+                    'container-fw ',
+                    'container-lg',
+                    'container-fluid',
+                    'offcanvas-backdrop',
+                    'figcaption',
+                    'dl',
+                    'dt',
+                    'dd',
+                    'showing',
+                    'hiding',
+                    'page-item',
+                    'page-link',
+                    'not-content',
+                    'code',
+                    'kbd',
+                    'mark',
+                    'pre',
+                    'samp'
+                ],
+                // These wrappers can be added by code, diagram, and math renderers.
+                greedy: [/^(?:chroma|highlight|expressive-code|diagram|diagram-kroki-mermaid|math-block|math-inline)$/]
+            }
         })
     ]
 };
