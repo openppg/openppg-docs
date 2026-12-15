@@ -7,7 +7,7 @@
 // Chrome, and print it to PDF. The version and date on the cover come from
 // `manual:` in content/docs/sp140-manual/_index.md, so bump those first.
 //
-// Needs Hugo Extended on PATH (same as `pnpm dev`) and Google Chrome installed.
+// Needs Hugo and Dart Sass on PATH (same as `pnpm dev`) and Google Chrome installed.
 // Uses playwright-core, which drives the installed Chrome and downloads nothing.
 
 import { spawnSync } from 'node:child_process';
@@ -45,7 +45,7 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 
 try {
   const hugo = spawnSync('hugo', ['--gc', '--baseURL', base, '--destination', site], { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' });
-  if (hugo.status !== 0) throw new Error('Hugo build failed. Is Hugo Extended on PATH?');
+  if (hugo.status !== 0) throw new Error('Hugo build failed. Are Hugo and Dart Sass on PATH?');
 
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
