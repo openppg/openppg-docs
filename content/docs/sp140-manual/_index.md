@@ -4,7 +4,7 @@ description: "User Manual for the OpenPPG SP140 v2.5 Electric Paramotor"
 weight: 1
 manual:
   # Bump both when the manual changes, then rebuild the PDF (see README).
-  version: "1.04"
+  version: "1.05"
   date: "December 2026"
 ---
 

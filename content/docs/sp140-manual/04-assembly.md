@@ -41,12 +41,12 @@ Assembly video can be found here for a more detailed view:
 
 ![Hoop Connectors](images/image9.png)
 
-1. There are 7 total hoop connectors, numbered 0-6. Start by looking at the motor side of the frame (backside) starting from the bottom left CF spar with the number 0 labeled connector.
-2. Slide firmly over the CF spar where you should feel it bottom out and not be able to slide on further. You can confirm this with a light tap of a rubber hammer, but please be careful not to hit the edges of the connector as they are more fragile.
+1. There are seven hoop connectors, numbered 0–6. Viewed from the motor side, connector 0 is at the very bottom center. The six spar-mounted connectors are numbered 1–6 clockwise, starting at the lower left.
+2. For connectors 1–6, slide firmly over the CF spar until seated. Confirm with a light tap of a rubber hammer, taking care not to hit the fragile edges of the connector.
 
-![Hoop Connector Placement](images/image5.png)
+![Hoop connector placement, viewed from the motor side: connector 0 at bottom center, connectors 1–6 clockwise from lower left](images/hoop-connector-placement-v2.5.png)
 
-3. Once the number 0 connector is in place you can now take the number 1 and work your way clockwise around the frame, placing a connector with the corresponding number on each spar.
+3. Refer to the diagram for the seven locations. Connector 0 is at the bottom center; connectors 1–6 follow clockwise around the six spars.
 
 ![Hoop Connector Diagram](images/image10.png)
 
